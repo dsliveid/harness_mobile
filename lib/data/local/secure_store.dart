@@ -10,6 +10,11 @@ library;
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+// `maskToken` 已下沉到 protocol 层（纯 Dart，无 flutter_secure_storage 依赖），
+// 否则任何只想取一个打码函数的纯 Dart 调用方都会被拖进 `dart:ui` 的 import 链。
+// 此处 re-export 只为保留既有调用点，**不重新定义**（避免打码规则漂移）。
+export '../../protocol/token_mask.dart' show maskToken;
+
 /// 安全存储抽象。
 abstract class SecureStore {
   /// 设备令牌（配对后获得，仅本机持有）。
@@ -27,15 +32,6 @@ abstract class SecureStore {
 
   /// 清空全部（登出 / 解绑设备时调用）。
   Future<void> clearAll();
-}
-
-/// 令牌在日志中的安全表示（红线 R3：绝不打印明文）。
-///
-/// 长度 ≤ 8 时整体打码；否则保留首 4 + 尾 2。
-String maskToken(String? token) {
-  if (token == null || token.isEmpty) return '<empty>';
-  if (token.length <= 8) return '***';
-  return '${token.substring(0, 4)}***${token.substring(token.length - 2)}';
 }
 
 /// 存储键（集中定义，避免散落字符串拼写错误）。

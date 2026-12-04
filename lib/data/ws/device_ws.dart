@@ -26,7 +26,7 @@ import 'dart:math';
 
 import '../../protocol/envelope.dart';
 import '../../protocol/frame_payloads.dart';
-import '../local/secure_store.dart' show maskToken;
+import '../../protocol/token_mask.dart' show maskToken;
 import 'device_connection.dart';
 
 /// 连接状态。
